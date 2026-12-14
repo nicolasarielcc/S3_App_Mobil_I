@@ -89,5 +89,5 @@ Mejoras detectadas por revisión propia al construir S3 (no provienen del profes
 
 - Un solo archivo **RAR/ZIP** con todo el contenido (instrucciones, Paso 5): `S3_App_Mobil_I.zip` (nombre propuesto; las instrucciones no fijan nomenclatura).
 - Contenido: proyecto Gradle completo (sin `build/`, `.gradle/`, `local.properties`), `README.md`, `docs/` (`tecnicas.md`, `metodologia.md`, `sdd.md`) y `docs/evidencias/` con las capturas.
-- Repositorio Git: repositorio local creado en `S3/S3_App_Mobil_I` (rama `main`). **El remoto en GitHub aún no existe**: `{URL del repositorio}` queda pendiente.
+- Repositorio Git (privado): `https://github.com/nicolasarielcc/S3_App_Mobil_I` (rama `main`). Si el profesor debe acceder, hay que invitarlo como colaborador o hacer el repositorio público.
 - Portada/autoría: `{nombre/apellido}` _(pendiente: confirmar)_.
