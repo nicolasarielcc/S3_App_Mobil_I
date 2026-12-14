@@ -1,0 +1,21 @@
+# Content Provider PedidosProvider — consultas reales en el emulador (Android 15, API 35)
+# Permiso requerido: com.nicolasariel.pizzeria.permission.LEER_PEDIDOS (dangerous)
+
+$ adb shell content query --uri content://com.nicolasariel.pizzeria.pedidos/pedidos      # uid shell (2000): SIN el permiso
+Error while accessing provider:com.nicolasariel.pizzeria.pedidos
+java.lang.SecurityException: Permission Denial: reading com.nicolasariel.pizzeria.proveedor.PedidosProvider uri content://com.nicolasariel.pizzeria.pedidos/pedidos from pid=6136, uid=2000 requires com.nicolasariel.pizzeria.permission.LEER_PEDIDOS, or grantUriPermission()
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3242)
+	at android.os.Parcel.createException(Parcel.java:3226)
+
+$ adb root; adb shell content query --uri content://com.nicolasariel.pizzeria.pedidos/pedidos      # uid root: puede leer
+Row: 0 _id=3, cliente=Ana Pérez, correo=ana.perez@duoc.cl, productos=2x Pizza Margarita, estado=EN_CAMINO, total=17980, direccion=Av. Apoquindo 4500, Las Condes, repartidor=Diego Rojas
+Row: 1 _id=2, cliente=Luis Soto, correo=luis.soto@duoc.cl, productos=1x Pizza Pepperoni + 2x Coca-Cola 1.5L, estado=ENTREGADO, total=15570, direccion=Los Aromos 45, Ñuñoa, repartidor=Diego Rojas
+Row: 2 _id=1, cliente=Ana Pérez, correo=ana.perez@duoc.cl, productos=2x Pizza Margarita, estado=ENTREGADO, total=17980, direccion=Av. Providencia 1234, Santiago, repartidor=Diego Rojas
+
+$ adb shell content query --uri content://com.nicolasariel.pizzeria.pedidos/pedidos/3
+Row: 0 _id=3, cliente=Ana Pérez, correo=ana.perez@duoc.cl, productos=2x Pizza Margarita, estado=EN_CAMINO, total=17980, direccion=Av. Apoquindo 4500, Las Condes, repartidor=Diego Rojas
+
+$ adb shell content delete --uri content://com.nicolasariel.pizzeria.pedidos/pedidos      # solo lectura
+Error while accessing provider:com.nicolasariel.pizzeria.pedidos
+java.lang.UnsupportedOperationException: El proveedor de pedidos es de solo lectura
+	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:187)

@@ -47,15 +47,6 @@ android {
             // Robolectric necesita los recursos y el manifest para probar Activities, Service y Provider en la JVM.
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
-            // Las pruebas de capturas guardan sus PNG en build/capturas; con -Pevidencias, en docs/evidencias/.
-            all { prueba ->
-                prueba.systemProperty("roborazzi.test.record", "true")
-                prueba.systemProperty(
-                    "evidencias.dir",
-                    if (project.hasProperty("evidencias")) rootProject.file("docs/evidencias").absolutePath
-                    else layout.buildDirectory.dir("capturas").get().asFile.absolutePath
-                )
-            }
         }
     }
 }
@@ -78,8 +69,6 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
-    testImplementation(libs.roborazzi)
-    testImplementation(libs.roborazzi.compose)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.kotlinx.coroutines.test)

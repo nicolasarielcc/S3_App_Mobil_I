@@ -1,0 +1,9 @@
+# Logcat real del emulador (Android 15, API 35): Broadcast Receiver tras apagar y encender el Wi-Fi
+$ adb shell svc wifi disable; sleep 4; adb shell svc wifi enable; adb logcat -d -s ConectividadReceiver SeguimientoPedidos
+12-14 19:00:16.213  2569  2569 I ConectividadReceiver: Wi-Fi conectado: 0 pedidos activos sincronizados (alerta: true)
+
+# Intent Filter: enlace externo
+$ adb shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d pizzeria://pedido/3
+Starting: Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=pizzeria://pedido/... }
+Status: ok
+Activity: com.nicolasariel.pizzeria/.PedidoDetalleActivity
