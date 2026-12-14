@@ -1,7 +1,7 @@
 # Evidencias — Aplicando Android UI
 
 Capturas **renderizadas con Robolectric** (UI real de la app, no un emulador). Se regeneran con
-`./gradlew -Pevidencias :app:testDebugUnitTest --tests '*CapturasEvidenciaTest'`.
+`./gradlew -Pevidencias :app:testDebugUnitTest --tests '*CapturasEvidenciaTest' --tests '*EvidenciaComponentesTest'`.
 
 | Archivo | Muestra | Requisito |
 |---|---|---|
@@ -15,12 +15,16 @@ Capturas **renderizadas con Robolectric** (UI real de la app, no un emulador). S
 | `08_inicio_tablet.png` | Misma pantalla en tablet horizontal (botones en fila) | RF4 adaptabilidad |
 | `09_pedidos_tablet.png` | Pedidos en dos columnas (formulario + listado) | RF4 adaptabilidad |
 | `10_inicio_tema_oscuro.png` | Tema oscuro Material 3 | RF2 |
+| `11_receiver_y_servicio_en_accion.png` | Tras el evento de conexión a Wi-Fi: "Última sincronización Wi-Fi" registrada por el Receiver y el interruptor del Service activo | RF1 Receiver · Service |
+| `salida_componentes.txt` | Salida de la ejecución real de Receiver, Service, Content Provider e Intents (texto de notificaciones, filas del Provider, intent de compartir, deep link) | RF1 · RF3 |
 
 ## Evidencia del Service y del Broadcast Receiver
 
-Las notificaciones no se pueden capturar con Robolectric. Su comportamiento está verificado por pruebas que leen la notificación publicada:
+Las notificaciones del sistema no se pueden fotografiar con Robolectric, por lo que la evidencia es doble:
 
-- Service: `SeguimientoPedidosServiceTest.avisaCuandoElPedidoVaEnCaminoYCuandoLlega` (títulos "Tu pedido #N está en camino" / "ha llegado").
-- Receiver: `ConectividadReceiverTest.alConectarseAWifiSincronizaPedidosYMuestraLaAlerta` (título "Wi-Fi conectado: pedidos sincronizados").
+- **Visual:** `11_receiver_y_servicio_en_accion.png` (efecto visible en la app).
+- **Textual:** `salida_componentes.txt`, generada por `EvidenciaComponentesTest` ejecutando los componentes reales: notificación permanente del Service, avisos "Tu pedido #2 está en camino" y "ha llegado", y la alerta "Wi-Fi conectado: pedidos sincronizados".
 
-**Pendiente para la entrega:** agregar capturas reales de la barra de notificaciones del emulador/dispositivo (pasos en el `README.md`, sección "Cómo probar cada componente").
+Además, `SeguimientoPedidosServiceTest` y `ConectividadReceiverTest` verifican esos mismos textos con aserciones.
+
+> Las capturas de la bandeja de notificaciones de un emulador/dispositivo real no están incluidas porque el entorno de desarrollo no dispone de emulador; los pasos para obtenerlas están en el `README.md` principal.

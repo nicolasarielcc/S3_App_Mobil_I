@@ -23,6 +23,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.nicolasariel.pizzeria.receptor.ConectividadReceiver
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -136,6 +137,25 @@ class CapturasEvidenciaTest {
     fun tabletPedidos() {
         lanzar<PedidosActivity>(compose)
         capturar("09_pedidos_tablet")
+    }
+
+    @Test
+    @Config(qualifiers = "w393dp-h851dp-port-xxhdpi")
+    fun receiverYServicioEnAccion() {
+        // Evento real de conectividad: sin Wi-Fi -> con Wi-Fi. El receiver sincroniza y la pantalla lo refleja.
+        val detectorOriginal = ConectividadReceiver.detectorWifi
+        try {
+            ConectividadReceiver.detectorWifi = { true }
+            ConectividadReceiver.wifiAnterior = false
+            val evento = Intent(android.net.ConnectivityManager.CONNECTIVITY_ACTION)
+            ConectividadReceiver().onReceive(app, evento)
+        } finally {
+            ConectividadReceiver.detectorWifi = detectorOriginal
+        }
+        val servicio = iniciarServicioReal()
+        lanzar<MainActivity>(compose)
+        capturar("11_receiver_y_servicio_en_accion")
+        servicio.destroy()
     }
 
     @Test

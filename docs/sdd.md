@@ -167,9 +167,9 @@ Actividad sumativa individual — Semana 8 · Desarrollo de Aplicaciones Móvile
 | RF1 Service | S1.3, S1.4 | `servicio/SeguimientoPedidosService` (foreground `dataSync`), `notificaciones/Notificaciones` | `SeguimientoPedidosServiceTest` (8) |
 | RF1 Content Provider | S1.5, S1.6 | `proveedor/PedidosProvider` + `PedidosContract`, permiso `LEER_PEDIDOS`, `FileProvider` | `PedidosProviderTest` (9), `ComponentesManifestTest` |
 | RF1 Broadcast Receiver | S1.7, S1.8 | `receptor/ConectividadReceiver` (+ `IntentFilter`), registro en `PizzeriaApp` | `ConectividadReceiverTest` (7), `ConectividadTest` |
-| RF2 UI | S2.1–S2.8 | `ui/PantallaInicio`, `PantallaPedidos`, `PantallaClientes`, `PantallaRepartidores`, `PantallaDetallePedido`, `Tema`, `Componentes` | `PantallasUiTest` (14), `AdaptabilidadUiTest` (15), `CapturasEvidenciaTest` (10) |
+| RF2 UI | S2.1–S2.8 | `ui/PantallaInicio`, `PantallaPedidos`, `PantallaClientes`, `PantallaRepartidores`, `PantallaDetallePedido`, `Tema`, `Componentes` | `PantallasUiTest` (14), `AdaptabilidadUiTest` (15), `CapturasEvidenciaTest` (11), `EvidenciaComponentesTest` (1) |
 | RF3 Intents | S3.1–S3.3 | `BaseActivity.abrir()` (explícito), `ui/Compartir` (implícito), `<intent-filter>` de `PedidoDetalleActivity` | `NavegacionIntentsTest` (14), `ComponentesManifestTest`, `CompartirTest` |
-| RF4 Pruebas | S4.1–S4.3 | 131 pruebas JVM (Robolectric + Compose UI Test), `lintDebug` | Ver `README.md`, sección Pruebas |
+| RF4 Pruebas | S4.1–S4.3 | 133 pruebas JVM (Robolectric + Compose UI Test), `lintDebug` | Ver `README.md`, sección Pruebas |
 | RF5 Entrega | S5.1–S5.7 | `README.md`, `docs/`, `docs/evidencias/`, `S3_App_Mobil_I.zip` | — |
 
 ### Límites conocidos de la verificación

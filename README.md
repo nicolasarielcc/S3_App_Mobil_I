@@ -4,6 +4,41 @@ Actividad sumativa individual · Semana 8 · Desarrollo de Aplicaciones Móviles
 
 App Android de gestión de una **pizzería** (pedidos, clientes y repartidores) construida con **Kotlin, Jetpack Compose y Material Theme 3**. Completa la aplicación de S1/S2 con los cuatro componentes fundamentales de Android (**Activity, Service, Content Provider, Broadcast Receiver**) y Intents explícitos, implícitos e Intent Filter.
 
+## Resumen
+
+La app permite a una pizzería **registrar pedidos, gestionar clientes y seguir a los repartidores**. Un pedido recorre el ciclo *En preparación → Listo → En camino → Entregado* (o *Cancelado*); al pasar a **En camino** o **Entregado**, un **Service** en segundo plano avisa al cliente con una notificación. Al conectarse a **Wi-Fi**, un **Broadcast Receiver** sincroniza los pedidos y muestra una alerta. Otras aplicaciones pueden leer los pedidos mediante un **Content Provider** protegido con permiso propio, y un pedido se puede **compartir** (intent implícito) o abrir desde un **enlace externo** `pizzeria://pedido/{id}` (Intent Filter).
+
+- **Stack:** Kotlin · Jetpack Compose · Material Theme 3 · MVVM · Gradle multimódulo · Robolectric / Compose UI Test.
+- **Verificación:** 133 pruebas automatizadas sin fallos y `lintDebug` sin errores. Véase [Alcance y límites](#alcance-y-límites-de-la-verificación).
+
+## Capturas de pantalla
+
+> Renderizados de la UI real con Robolectric (no de un emulador). Índice completo y salida de los componentes en [`docs/evidencias/`](docs/evidencias/README.md).
+
+| Pantalla principal | Formulario con validación | Listado de pedidos |
+|:--:|:--:|:--:|
+| ![Pantalla principal](docs/evidencias/01_inicio_telefono.png) | ![Validación en tiempo real](docs/evidencias/03_pedidos_validacion_telefono.png) | ![Listado de pedidos](docs/evidencias/04_pedidos_listado_telefono.png) |
+
+| Clientes | Repartidores | Detalle por enlace externo |
+|:--:|:--:|:--:|
+| ![Clientes](docs/evidencias/05_clientes_telefono.png) | ![Repartidores](docs/evidencias/06_repartidores_telefono.png) | ![Detalle abierto con pizzeria://pedido/2](docs/evidencias/07_detalle_enlace_externo_telefono.png) |
+
+| Receiver + Service en acción | Tablet (horizontal) | Tema oscuro |
+|:--:|:--:|:--:|
+| ![Sincronización Wi-Fi y servicio activo](docs/evidencias/11_receiver_y_servicio_en_accion.png) | ![Pedidos en tablet](docs/evidencias/09_pedidos_tablet.png) | ![Tema oscuro](docs/evidencias/10_inicio_tema_oscuro.png) |
+
+**Service, Receiver, Content Provider e Intents "en acción":** [`docs/evidencias/salida_componentes.txt`](docs/evidencias/salida_componentes.txt) es la salida de la ejecución real de esos componentes (notificaciones "Tu pedido #2 está en camino" / "ha llegado", alerta "Wi-Fi conectado", filas devueltas por el Provider, intent de compartir y deep link).
+
+## Cumplimiento de la pauta de evaluación (100 puntos)
+
+| # | Criterio (100%) | Pts | Dónde se cumple |
+|---|---|:-:|---|
+| 1 | **Componentes Android completos** (Activity, Service, Content Provider, Broadcast Receiver) con requisitos y configuraciones completas | 25 | 5 Activities; Service en primer plano (`dataSync`, notificaciones, funciona en segundo plano); Provider con permiso propio `dangerous`, `UriMatcher`, MIME y solo lectura; Receiver con `IntentFilter` y alerta. Ver [Componentes de Android](#componentes-de-android). |
+| 2 | **UI completa, responsiva y estética** con Material 3 en todas las pantallas | 25 | 5 pantallas Compose + Material 3 (tema claro/oscuro, `TopAppBar`, `Card`, `Snackbar`, `LazyColumn`, `LazyVerticalGrid`), validación en tiempo real, dos columnas en tablet. Capturas 01–11. |
+| 3 | **Todos los Intents** (explícitos e implícitos) integrando actividades y apps externas | 20 | Explícitos entre Activities; implícito `ACTION_SEND` (texto) y exportación CSV con `FileProvider`; Intent Filter `pizzeria://`. Ver `salida_componentes.txt` §4. |
+| 4 | **Pruebas exhaustivas** de funcionamiento, integración y adaptabilidad de la UI | 20 | 133 pruebas: unitarias, de integración entre componentes y de UI en 5 tamaños de pantalla + tema oscuro. Ver [Pruebas](#pruebas). |
+| 5 | **Proyecto funcional con código documentado, estructura organizada y evidencias visuales** | 10 | KDoc en el código, módulos `app/ui/datos/utilidades`, este README, `docs/` (SDD) y `docs/evidencias/`. |
+
 ## Requisitos
 
 - Android Studio Koala Feature Drop (2024.1.2) o superior o JDK 17+ con el Android SDK (`compileSdk 35`)
@@ -15,7 +50,7 @@ App Android de gestión de una **pizzería** (pedidos, clientes y repartidores) 
 ```bash
 ./gradlew :app:assembleDebug        # genera app/build/outputs/apk/debug/app-debug.apk
 ./gradlew :app:installDebug         # instala en el emulador/dispositivo conectado
-./gradlew test :app:testDebugUnitTest   # 131 pruebas (JVM, sin emulador)
+./gradlew test :app:testDebugUnitTest   # 133 pruebas (JVM, sin emulador)
 ./gradlew :app:lintDebug
 ```
 
@@ -82,7 +117,7 @@ adb shell content query --uri content://com.nicolasariel.pizzeria.pedidos/pedido
 
 ## Pruebas
 
-**131 pruebas automatizadas, 0 fallos.** Se ejecutan en la JVM (sin emulador); los componentes de Android se prueban con **Robolectric** y la UI con **Compose UI Test**.
+**133 pruebas automatizadas, 0 fallos.** Se ejecutan en la JVM (sin emulador); los componentes de Android se prueban con **Robolectric** y la UI con **Compose UI Test**.
 
 | Módulo | Clase | Pruebas | Qué verifica |
 |---|---|---|---|
@@ -97,14 +132,15 @@ adb shell content query --uri content://com.nicolasariel.pizzeria.pedidos/pedido
 | app | `NavegacionIntentsTest` | 14 | Intents explícitos, implícitos (texto, CSV) y enlace externo, desde la UI |
 | app | `PantallasUiTest` | 14 | Validación en tiempo real, actualizar/cancelar, clientes, repartidores |
 | app | `AdaptabilidadUiTest` | 15 | Geometría en 5 tamaños de pantalla (teléfono, horizontal, tablet) y tema oscuro |
-| app | `CapturasEvidenciaTest` | 10 | Renderiza las pantallas y genera las capturas |
+| app | `CapturasEvidenciaTest` | 11 | Renderiza las pantallas y genera las capturas |
+| app | `EvidenciaComponentesTest` | 1 | Ejecuta Service, Receiver, Provider e Intents y genera `salida_componentes.txt` |
 
-Regenerar las capturas: `./gradlew -Pevidencias :app:testDebugUnitTest --tests '*CapturasEvidenciaTest'`.
+Regenerar capturas y salida de componentes: `./gradlew -Pevidencias :app:testDebugUnitTest --tests '*CapturasEvidenciaTest' --tests '*EvidenciaComponentesTest'`.
 
 ### Alcance y límites de la verificación
 
 - **No se probó en un emulador ni en un dispositivo físico** (no hay emulador disponible en el entorno de desarrollo). Lo anterior se verificó con Robolectric: reproduce el comportamiento del framework, pero no es idéntico a un dispositivo.
-- Las **capturas** en `docs/evidencias/` son renderizados de la UI real con Robolectric (gráficos nativos), no capturas de un emulador. Las **notificaciones** y el selector de "Compartir" del sistema no aparecen en ellas; se verifican por sus intents y por el contenido de las notificaciones en las pruebas. Para la entrega conviene añadir capturas reales siguiendo la sección anterior.
+- Las **capturas** en `docs/evidencias/` son renderizados de la UI real con Robolectric (gráficos nativos), no capturas de un emulador. Las **notificaciones** y el selector de "Compartir" del sistema no aparecen en ellas (no existen fuera de un dispositivo real): su evidencia es el contenido exacto de cada notificación e intent en `docs/evidencias/salida_componentes.txt` y las pruebas. En un emulador/dispositivo se pueden reproducir con los comandos de la sección anterior.
 - El rechazo del Content Provider por falta de permiso depende del sistema operativo (en las pruebas la app se lee a sí misma): está verificado que el permiso se declara y se exige en el manifest, no el rechazo en ejecución.
 - Los datos están **en memoria**: se reinician al cerrar la app (igual que S2).
 

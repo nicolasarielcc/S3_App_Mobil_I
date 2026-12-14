@@ -30,6 +30,10 @@ import androidx.compose.material3.MaterialTheme
 import com.nicolasariel.pizzeria.datos.modelo.Cliente
 import com.nicolasariel.pizzeria.utilidades.Validaciones
 
+/**
+ * Pantalla de clientes: formulario de registro (validación en tiempo real de nombre, correo y teléfono)
+ * y listado de clientes registrados. Se adapta a pantallas anchas mostrando ambos bloques en dos columnas.
+ */
 @Composable
 fun PantallaClientes(
     estado: EstadoPizzeria,
@@ -68,6 +72,7 @@ fun PantallaClientes(
     }
 }
 
+/** Elementos de la lista de clientes: encabezado con el total y una tarjeta por cliente. */
 private fun LazyListScope.listaClientes(estado: EstadoPizzeria) {
     item { Titulo("Listado de clientes (${estado.clientes.size})") }
     items(estado.clientes, key = { it.correo }) { cliente ->
@@ -79,6 +84,7 @@ private fun LazyListScope.listaClientes(estado: EstadoPizzeria) {
     }
 }
 
+/** Formulario de alta de cliente; el botón se habilita solo cuando todos los campos son válidos. */
 @Composable
 private fun FormularioCliente(onRegistrar: (Cliente, (Result<Unit>) -> Unit) -> Unit) {
     var nombre by remember { mutableStateOf("") }
