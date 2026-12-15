@@ -1,5 +1,7 @@
 # Documento de técnicas — Aplicando Android UI
 
+**Autor:** Nicolás Ariel
+
 > Intake de las guías de aprendizaje, instrucciones y pauta de la Experiencia 3 de "Desarrollo de Aplicaciones Móviles I (PMY2201)".
 > Elaborado según el flujo SDD (3.1 y 3.3): extracción de conceptos, métodos, técnicas, librerías, clases y patrones, y transcripción literal de instrucciones y pauta.
 >

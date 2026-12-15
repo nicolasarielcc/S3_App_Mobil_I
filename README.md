@@ -2,6 +2,8 @@
 
 Actividad sumativa individual · Semana 8 · Desarrollo de Aplicaciones Móviles I (PMY2201)
 
+**Autor:** Nicolás Ariel · Duoc UC
+
 App Android de gestión de una **pizzería** (pedidos, clientes y repartidores) construida con **Kotlin, Jetpack Compose y Material Theme 3**. Completa la aplicación de S1/S2 con los cuatro componentes fundamentales de Android (**Activity, Service, Content Provider, Broadcast Receiver**) y Intents explícitos, implícitos e Intent Filter.
 
 ## Resumen

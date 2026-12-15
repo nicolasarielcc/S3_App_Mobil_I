@@ -2,6 +2,8 @@
 
 Actividad sumativa individual — Semana 8 · Desarrollo de Aplicaciones Móviles I (PMY2201)
 
+**Autor:** Nicolás Ariel
+
 ---
 
 ## 1. Visión general

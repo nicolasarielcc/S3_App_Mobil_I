@@ -1,5 +1,7 @@
 # Metodología de trabajo — Aplicando Android UI
 
+**Autor:** Nicolás Ariel · Desarrollo de Aplicaciones Móviles I (PMY2201)
+
 > Marco de trabajo heredado de las sesiones previas (S1/S2) y aplicado a la actividad sumativa de la Semana 8.
 > Ciclo: **documentar → planificar → construir → probar → evidenciar → entregar**.
 
@@ -90,4 +92,4 @@ Mejoras detectadas por revisión propia al construir S3 (no provienen del profes
 - Un solo archivo **RAR/ZIP** con todo el contenido (instrucciones, Paso 5): `S3_App_Mobil_I.zip` (nombre propuesto; las instrucciones no fijan nomenclatura).
 - Contenido: proyecto Gradle completo (sin `build/`, `.gradle/`, `local.properties`), `README.md`, `docs/` (`tecnicas.md`, `metodologia.md`, `sdd.md`) y `docs/evidencias/` con las capturas.
 - Repositorio Git (público): `https://github.com/nicolasarielcc/S3_App_Mobil_I` (rama `main`).
-- Portada/autoría: `{nombre/apellido}` _(pendiente: confirmar)_.
+- Portada/autoría: Nicolás Ariel (Duoc UC).
